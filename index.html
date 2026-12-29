@@ -18,13 +18,14 @@
   <meta name="twitter:image" content="https://projects.universalgaming.us/social-preview-v3.png">
   <meta name="twitter:image:alt" content="Universal Gaming Network project banner">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UGN Emulator","url":"https://emulator.universalgaming.us/","description":"Explore a cosmic arcade of playable retro console homebrew. Discover built-in homebrew and local playback using your own legally obtained game copies."}</script>
+<style>#ugn-visit-counter{display:inline-flex;align-items:center;vertical-align:middle;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #514373;border-radius:6px;background:#10162a;color:#e6edff;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none;box-sizing:border-box}#ugn-visit-counter img{display:block;height:20px;width:auto;max-width:100%;object-fit:contain}#ugn-visit-counter[hidden],#ugn-visit-counter [hidden]{display:none!important}</style>
 </head>
 <body><div class="grain" aria-hidden="true"></div><div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div><div id="toast" role="status" aria-live="polite"></div>
 <header class="site-header"><a class="wordmark" href="./index.html" aria-label="UGN Emulator home" title="Return to UGN Emulator home"><span class="logo">UGN<span class="logo-orbit"></span></span><span class="wordmark-text">UNIVERSAL GAMING NETWORK<small>EMULATOR // EXPERIENCE</small></span></a><nav class="primary-nav" aria-label="Primary navigation"><button type="button" data-nav-sector="archive">STARSHIP</button><button type="button" data-nav-sector="exhibits">CONSOLE MUSEUM</button><button type="button" data-nav-sector="shelves">HOLO LIBRARY</button><button type="button" data-nav-sector="room">MY ROOM</button><a href="#all-games">41K TITLE INDEX</a></nav><div class="header-actions"><span class="live-dot"></span><span class="header-status">SYSTEMS ONLINE</span><a class="header-link" href="https://universalgaming.us/" target="_blank" rel="noopener noreferrer">UGN NETWORK ↗</a></div><button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button></header>
 <main><section class="galactic-world" id="home" aria-label="UGN Galactic Archive interactive starship">
 <div id="galactic-stage" class="galactic-stage"><div class="galactic-fallback"><div class="planet-disc"></div><div class="fallback-horizon"></div><div class="fallback-stars"></div></div><div id="galactic-crosshair" aria-hidden="true">+</div></div>
 <div class="concept-backdrop" id="concept-backdrop" aria-hidden="true"><img src="./assets/galactic-atrium.webp" alt="" decoding="async"></div><div class="world-vignette" aria-hidden="true"></div>
-<div class="concept-caption">UGN GALACTIC ARCHIVE <span>DESIGN-REFERENCE CINEMATIC ENTRANCE</span></div><div class="world-topline"><span><i class="signal-led"></i> UGN GALACTIC ARCHIVE <span class="world-version">// SECTOR 01</span></span><div><span id="galactic-fps">REAL-TIME 3D</span><span id="galactic-coordinates">ARCHIVE DECK</span></div></div>
+<div class="concept-caption">UGN GALACTIC ARCHIVE <span>DESIGN-REFERENCE CINEMATIC ENTRANCE</span></div><div class="world-topline"><span><i class="signal-led"></i> UGN GALACTIC ARCHIVE <span class="world-version">// SECTOR 01</span></span><div><span id="ugn-visit-counter" title="Total page visits, including repeat visits" hidden><span id="ugn-visit-fallback" role="status">Visits: …</span><img id="ugn-visit-badge" alt="Total page visits, including repeat visits" height="20" referrerpolicy="no-referrer" hidden></span><span id="galactic-fps">REAL-TIME 3D</span><span id="galactic-coordinates">ARCHIVE DECK</span></div></div>
 <div class="world-intro" id="world-intro"><span class="intro-kicker">UNIVERSAL GAMING NETWORK PRESENTS</span><h1>THE GALACTIC<br><em>ARCHIVE.</em></h1><p>Step aboard a living starship built to preserve the console generations that shaped gaming. Explore 41,000+ real title entries, launch licensed homebrew instantly, or play your own game files locally.</p>
 <div class="world-intro-actions"><button id="enter-archive" class="primary-btn">ENTER THE STARSHIP <span>↗</span></button><button id="quick-library" class="secondary-btn">INSTANT GAME ACCESS ↓</button></div>
 <div class="world-stats"><div><strong id="hero-games">—</strong><small>INSTALLED ROMS</small></div><div><strong id="hero-catalog">—</strong><small>INDEXED TITLES</small></div><div><strong id="hero-systems">—</strong><small>CONSOLE CATEGORIES</small></div><div><strong>3D</strong><small>INTERACTIVE WORLD</small></div></div></div>
@@ -221,4 +222,20 @@
   <div class="copy-status" id="copy-file-status" role="status">Your game stays on this device and is never uploaded to UGN.</div>
   <button class="primary-btn copy-launch" id="copy-launch" disabled>INSERT GAME & START EMULATOR ↗</button>
   <p class="copy-disclaimer">Use game and BIOS files you are legally entitled to use. Disc systems may require an ISO, CHD, PBP or ZIP containing the full disc layout. Standalone .cue files do not contain the disc data. Performance and game compatibility vary by core and device.</p></div></dialog>
-<script type="module" src="./app.js"></script></body></html>
+<script type="module" src="./app.js"></script><script>
+/* UGN public page-visit counter; no requests on local previews. */
+(function(){
+ const official=location.hostname==="emulator.universalgaming.us";
+ const legacy=location.hostname==='universal-gaming.github.io'&&(location.pathname==="/UGN-Emulator"||location.pathname.startsWith("/UGN-Emulator/"));
+ if(location.protocol!=='https:'||(!official&&!legacy))return;
+ const counter=document.getElementById('ugn-visit-counter'),fallback=document.getElementById('ugn-visit-fallback'),badge=document.getElementById('ugn-visit-badge');
+ if(!counter||!fallback||!badge||badge.hasAttribute('src'))return;
+ counter.hidden=false;
+ const unavailable=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: —';counter.title='Visit counter unavailable';};
+ const timeout=setTimeout(unavailable,10000);
+ badge.onload=()=>{clearTimeout(timeout);badge.hidden=false;fallback.hidden=true;counter.title='Total page visits, including repeat visits';};
+ badge.onerror=()=>{clearTimeout(timeout);unavailable();};
+ badge.src="https://hits.sh/universal-gaming.github.io/UGN-Emulator.svg?view=total&style=flat-square&label=Visits&color=4b367f&labelColor=10162a";
+})();
+</script>
+</body></html>
